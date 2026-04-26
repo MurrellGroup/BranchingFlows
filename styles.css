@@ -183,6 +183,18 @@ h1 {
   letter-spacing: 0;
 }
 
+.section-copy p a {
+  color: #0f7f91;
+  font-weight: 750;
+  border-bottom: 2px solid currentColor;
+  text-decoration: none;
+}
+
+.section-copy p a:hover {
+  color: #075f6d;
+  border-bottom-color: transparent;
+}
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(280px, 1.05fr);
@@ -289,6 +301,17 @@ figcaption {
   max-width: 720px;
   color: rgba(255, 255, 255, 0.74);
   font-size: 1.04rem;
+}
+
+.gallery .section-copy p a,
+.visual-pair .section-copy p a {
+  color: #9ef3ff;
+}
+
+.gallery .section-copy p a:hover,
+.visual-pair .section-copy p a:hover {
+  color: #ffffff;
+  border-bottom-color: transparent;
 }
 
 .video-mosaic {
