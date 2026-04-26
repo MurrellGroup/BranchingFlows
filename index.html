@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Branching Flows</title>
+    <meta
+      name="description"
+      content="Branching Flows: Discrete, Continuous, and Manifold Flow Matching with Splits and Deletions."
+    >
+    <meta property="og:title" content="Branching Flows">
+    <meta
+      property="og:description"
+      content="Discrete, Continuous, and Manifold Flow Matching with Splits and Deletions."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/figures/ChainStorm_samples.jpg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero" aria-label="Branching Flows">
+      <div class="hero-media">
+        <video
+          src="assets/videos/chainstorm/Wide_norot_vid_azimuth1.4_m19.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="assets/figures/graphical_abstract.jpg"
+        ></video>
+      </div>
+      <nav class="topbar" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#qm9">QM9</a>
+        <a href="#proteins">Proteins</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <div class="hero-content">
+        <h1>Branching Flows</h1>
+        <p class="subtitle">
+          Discrete, Continuous, and Manifold Flow Matching with Splits and
+          Deletions.
+        </p>
+        <div class="actions" aria-label="Project resources">
+          <a class="button primary" href="assets/paper/BranchingFlows.pdf">PDF</a>
+          <a class="button" href="https://github.com/MurrellGroup/BranchingFlows.jl">Framework code</a>
+          <a class="button" href="https://github.com/MurrellGroup/BranchChain.jl">Protein models</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" class="band intro">
+        <div class="section-copy">
+          <p class="eyebrow">Overview</p>
+          <h2>Flow matching with stochastic splits and deletions.</h2>
+        </div>
+        <div class="intro-grid">
+          <p>
+            Branching Flows augments a base Markov generator with split and
+            deletion events. A forest of binary trees couples roots sampled from
+            a simple initial distribution to leaves from the data distribution.
+          </p>
+          <p>
+            Along each branch, elements evolve according to the chosen base
+            process. At split events an element is duplicated in place; at
+            deletion events it is removed. The model learns the base generator
+            together with the split and deletion rates.
+          </p>
+        </div>
+      </section>
+
+      <section class="band abstract-band">
+        <figure class="wide-figure graphical-abstract">
+          <img
+            src="assets/figures/graphical_abstract.jpg"
+            alt="Graphical abstract showing Branching Flows transporting variable-length states through splits and deletions."
+          >
+        </figure>
+      </section>
+
+      <section id="qm9" class="band qm9-section">
+        <div class="section-copy">
+          <p class="eyebrow">QM9</p>
+          <h2>Small molecules with variable atom counts.</h2>
+          <p>
+            QM9 combines Euclidean atom positions with discrete atom and bond
+            labels, giving a compact multimodal setting for Branching Flows.
+          </p>
+        </div>
+        <figure class="wide-figure qm9-trajectory-figure">
+          <img src="assets/figures/QM9_trajectories.jpg" alt="QM9 molecule generation trajectories.">
+        </figure>
+        <div class="video-row qm9-videos">
+          <video src="assets/videos/qm9/samp_00003.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/qm9/samp_00015.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/qm9/samp_00032.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/qm9/samp_00039.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <figure class="metrics-figure">
+          <img src="assets/figures/QM9_metrics.jpg" alt="QM9 summary metrics.">
+          <figcaption>Small-molecule trajectories and summary metrics from the QM9 setting. Note: metrics are from more (and newer) models than in the PDF.
+            Multimodal FM is an architecture-matched "oracle length" Flow Matching baseline. </figcaption>
+        </figure>
+      </section>
+
+      <section id="proteins" class="band gallery">
+        <div class="section-copy">
+          <p class="eyebrow">Proteins</p>
+          <h2>Branching Flows finetunes into protein models.</h2>
+          <p>
+            We finetune split and deletion heads into <a href="https://www.biorxiv.org/content/10.1101/2025.11.03.686219v1">ChainStorm</a>, and SE(3) equivariant 
+            Protein backbone model over positions, rotations, and residue labels. The base model exhibits spontaneous chain symmetry, and this is preserved in the Branching Flows finetune.
+          </p>
+        </div>
+        <div class="video-mosaic chainstorm-videos">
+          <video src="assets/videos/chainstorm/Wide_norot_vid_azimuth1.4_m19.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/chainstorm/BarrelDimer_norot_d17_azimuth0.0.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/chainstorm/LongHelixDimer_segmentviz_2567949_samp12.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div class="section-copy">
+          <h2>Plausible backbone geometry</h2>
+        </div>
+        <figure class="wide-figure">
+          <img src="assets/figures/ChainStorm_samples.jpg" alt="ChainStorm generated protein structure samples.">
+        </figure>
+        <div class="section-copy">
+          <h2>Unknown-length infix sampling</h2>
+        <p>
+          This allows completing parts of proteins without knowing <i>a priori</i> the segment length.
+        </p>
+        </div>
+        <div class="video-mosaic chainstorm-videos">
+        <video src="assets/videos/chainstorm/CDR3_9IQP_VARGVGVYGMHWFCGEYNFA_samp18_norot_offset2.mp4" autoplay muted loop playsinline></video>
+      </div>
+        <figure class="wide-figure">
+          <img src="assets/figures/ChainStorm_infix_samples.jpg" alt="ChainStorm infill and design samples.">
+        </figure>
+
+      </section>
+
+      <section class="band visual-pair" aria-label="La Proteina trajectories">
+        <div class="section-copy">
+          <p class="eyebrow">New results: Branching La Proteina</p>
+          <h2>Branching Flows finetunes into La Proteina.</h2>
+          <p>
+            <a href="https://arxiv.org/abs/2507.09466">La Proteina</a> uses a latent side chain representation for all-atom structure generation. Branching Flows finetunes retain exceptionally high designability. Examples below from a finetune of the LD3 variant.
+          </p>
+        </div>
+        <figure class="wide-figure">
+          <img
+            src="assets/figures/laprot_trajectory.jpg"
+            alt="La Proteina branching trajectory with multiple protein samples."
+          >
+        </figure>
+        <div class="video-row laproteina-videos">
+          <video src="assets/videos/laproteina/long_OU_7_fmt.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/laproteina/long_OU_11_fmt.mp4" autoplay muted loop playsinline></video>
+          <video src="assets/videos/laproteina/long_OU_17_fmt.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <figure class="wide-figure">
+          <img src="assets/figures/la_prot_samples.jpg" alt="Generated La Proteina protein samples.">
+        </figure>
+      </section>
+
+      <section id="resources" class="band resources">
+        <div class="section-copy">
+          <p class="eyebrow">Resources</p>
+          <h2>Paper, code, and model links.</h2>
+        </div>
+        <div class="resource-list">
+          <a href="assets/paper/BranchingFlows.pdf">
+            <span>Manuscript PDF</span>
+            <small>Branching Flows manuscript</small>
+          </a>
+          <a href="https://github.com/MurrellGroup/BranchingFlows.jl">
+            <span>BranchingFlows.jl</span>
+            <small>Framework implementation</small>
+          </a>
+          <a href="https://github.com/MurrellGroup/BranchChain.jl">
+            <span>BranchChain.jl</span>
+            <small>Finetuned ChainStorm models</small>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Branching Flows</p>
+      <p>
+        <a href="assets/paper/BranchingFlows.pdf">PDF</a>
+        <a href="https://github.com/MurrellGroup/BranchingFlows.jl">Code</a>
+        <a href="https://github.com/MurrellGroup/BranchChain.jl">Models</a>
+      </p>
+    </footer>
+  </body>
+</html>
