@@ -44,6 +44,10 @@ video {
   width: 100%;
 }
 
+video {
+  cursor: pointer;
+}
+
 .hero {
   position: relative;
   min-height: 94svh;
