@@ -82,10 +82,9 @@
       <section id="qm9" class="band qm9-section">
         <div class="section-copy">
           <p class="eyebrow">QM9</p>
-          <h2>Small molecules with variable atom counts.</h2>
+          <h2>Small molecules.</h2>
           <p>
-            QM9 combines Euclidean atom positions with discrete atom and bond
-            labels, giving a compact multimodal setting for Branching Flows.
+            QM9 provides a benchmark for multimodal (continuous atom positions and discrete atom types) variable-length distribution learning.
           </p>
         </div>
         <figure class="wide-figure qm9-trajectory-figure">
@@ -100,7 +99,7 @@
         <figure class="metrics-figure">
           <img src="assets/figures/QM9_metrics.jpg" alt="QM9 summary metrics.">
           <figcaption>Small-molecule trajectories and summary metrics from the QM9 setting. Note: metrics are from more (and newer) models than in the PDF.
-            Multimodal FM is an architecture-matched "oracle length" Flow Matching baseline. </figcaption>
+            Multimodal FM is an architecture-matched "oracle length" Flow Matching baseline, and a number of Branching Flows (BF) variants are shown.</figcaption>
         </figure>
       </section>
 
@@ -109,7 +108,7 @@
           <p class="eyebrow">Proteins</p>
           <h2>Branching Flows finetunes into protein models.</h2>
           <p>
-            We finetune split and deletion heads into <a href="https://www.biorxiv.org/content/10.1101/2025.11.03.686219v1">ChainStorm</a>, and SE(3) equivariant 
+            We finetune split and deletion heads into <a href="https://www.biorxiv.org/content/10.1101/2025.11.03.686219v1">ChainStorm</a> (Oresten et al., 2025), an SE(3) equivariant 
             Protein backbone model over positions, rotations, and residue labels. The base model exhibits spontaneous chain symmetry, and this is preserved in the Branching Flows finetune.
           </p>
         </div>
@@ -144,7 +143,7 @@
           <p class="eyebrow">New results: Branching La Proteina</p>
           <h2>Branching Flows finetunes into La Proteina.</h2>
           <p>
-            <a href="https://arxiv.org/abs/2507.09466">La Proteina</a> uses a latent side chain representation for all-atom structure generation. Branching Flows finetunes retain exceptionally high designability. Examples below from a finetune of the LD3 variant.
+            <a href="https://arxiv.org/abs/2507.09466">La Proteina</a> (Geffner et al., 2025) uses a latent side chain representation for all-atom structure generation. Branching Flows finetunes retain exceptionally high designability. Examples below from a finetune of the LD3 variant.
           </p>
         </div>
         <figure class="wide-figure">
